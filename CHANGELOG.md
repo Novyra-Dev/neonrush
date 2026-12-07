@@ -24,6 +24,7 @@
 - Adaptive quality: if the game runs below about 40 frames per second while playing, it switches to a lighter look (no halos, no passers-by, half the stars) for the rest of the session. Pauses such as phone calls do not trigger it.
 
 ### Fixes
+- Build: Gradle runs without a background daemon and with a smaller heap, which avoids the daemon failing to start on the CI runner.
 - Pauses no longer switch the game to low quality by mistake.
 - The goal progress on the game over screen uses the numbers of the last run.
 
