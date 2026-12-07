@@ -126,7 +126,8 @@ class GameEngineTest {
 
     @Test
     fun particlesExpire() {
-        val e = newEngine()
+        // An engine that was never started spawns nothing, so only the sparks are counted.
+        val e = GameEngine(height = 200f, rnd = Random(1))
         e.burst(50f, 50f, FxKind.RED, 10)
         repeat(100) { e.update(0.05f) }
         assertEquals(0, e.particles.size)
