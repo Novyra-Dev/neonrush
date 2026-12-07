@@ -26,7 +26,7 @@ class Item(var x: Float, var y: Float, val r: Float, val kind: Kind, val speedFa
  * A helper orb that follows the ball. It collects coins close to it and,
  * once every [GameEngine.COMPANION_RECHARGE] seconds, absorbs one rock hit.
  */
-class Companion(var x: Float, var y: Float) {
+class Buddy(var x: Float, var y: Float) {
     var ready = true
     var rechargeLeft = 0f
 }
@@ -85,7 +85,7 @@ class GameEngine(
     val stats = RunStats()
     /** Sounds requested since the screen last played them. */
     val sounds = ArrayList<Sfx>()
-    val buddy = Companion(width / 2f, height - 30f)
+    val buddy = Buddy(width / 2f, height - 30f)
 
     /** Shards produced during this frame. Added after the item loop, so the list is not changed while iterating. */
     private val pendingShards = ArrayList<Item>()

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.2
+
+- Fix: the build failed to compile. Settings.kt imported `androidx.compose.foundation.layout.weight`, which is internal in Compose. The import was removed; `Modifier.weight` already comes from the Column scope.
+- Cleanup: the companion orb class is now named `Buddy`, so it no longer shares a name with the `companion object` inside `GameEngine`.
+- Version 0.5.2 (versionCode 502).
+
 ## 0.4.0
 
 - Music: a two-minute background track in C major. It changes chords across four sections, and its melody is new in every bar. It loops, starts with each run, stops on game over, and pauses when the app is in the background.
