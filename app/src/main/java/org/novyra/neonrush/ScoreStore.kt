@@ -20,6 +20,29 @@ class ScoreStore(context: Context) {
 
     fun totals(): Totals = Totals(totalCoins(), totalDodges(), totalRuns())
 
+    fun musicOn(): Boolean = prefs.getBoolean("music_on", true)
+
+    fun setMusicOn(on: Boolean) {
+        prefs.edit().putBoolean("music_on", on).apply()
+    }
+
+    fun effectsOn(): Boolean = prefs.getBoolean("effects_on", true)
+
+    fun setEffectsOn(on: Boolean) {
+        prefs.edit().putBoolean("effects_on", on).apply()
+    }
+
+    /** Erases the best score, lifetime totals, and goals. Sound settings are kept. */
+    fun resetProgress() {
+        prefs.edit()
+            .remove("best")
+            .remove("total_coins")
+            .remove("total_dodges")
+            .remove("total_runs")
+            .remove("unlocked")
+            .apply()
+    }
+
     fun unlockedIds(): Set<String> = prefs.getStringSet("unlocked", null)?.toSet() ?: emptySet()
 
     /** Adds the run to the lifetime totals and returns the goals this run unlocked. */

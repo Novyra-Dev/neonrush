@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- Music: a two-minute background track in C major. It changes chords across four sections, and its melody is new in every bar. It loops, starts with each run, stops on game over, and pauses when the app is in the background.
+- Sound effects for coins, hits, shield, slow time, magnet, double points, explosions, absorbed hits, game over, and achievements. No vibration.
+- Settings screen (opened from the Settings link on the start and game over screens): switches for music and sound effects (saved on the phone), a reset of progress (best score, goals, and totals, with a confirm tap), and the credit "From Novyra" with the version.
+
 ## 0.3.0
 
 - All on-screen text is English. The Arabic hint lines on the start screen were removed.

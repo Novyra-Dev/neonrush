@@ -285,4 +285,22 @@ class GameEngineTest {
     fun villageIsTheVillageStage() {
         assertEquals("Village", STAGES[VILLAGE_INDEX].name)
     }
+
+    @Test
+    fun coinQueuesCoinSound() {
+        val e = newEngine()
+        e.items.add(Item(e.playerX, e.playerY, 3f, Kind.COIN, 1f))
+        e.update(0.016f)
+        assertTrue(e.sounds.contains(Sfx.COIN))
+    }
+
+    @Test
+    fun losingTheLastLifeQueuesHitAndGameOver() {
+        val e = newEngine()
+        e.lives = 1
+        e.items.add(Item(e.playerX, e.playerY, 4f, Kind.ROCK, 1f))
+        e.update(0.016f)
+        assertTrue(e.sounds.contains(Sfx.HIT))
+        assertTrue(e.sounds.contains(Sfx.GAMEOVER))
+    }
 }

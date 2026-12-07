@@ -10,6 +10,8 @@ You have three lives, a combo multiplier up to x5, and the speed rises every 15 
 - **Companion:** a small orb that follows the ball, collects nearby coins, and blocks one hit every 10 seconds.
 - **Seven stages:** Neon City, Toxic Sea, Magma Ridge, Ice Void, Deep Space, Candy Storm, and Village. Each level changes the stage.
 - **13 goals:** some are per run, some add up across runs. Unlocked goals show on the game over screen, with the next goal and your progress.
+- **Music and sound:** a two-minute background track that loops, plus sound effects for coins, hits, power-ups, explosions, and achievements. The phone never vibrates.
+- **Settings:** switch music and sound effects on or off, and reset saved progress.
 - **Adaptive quality:** if the phone cannot keep up, the game switches to a lighter look on its own.
 
 ## Privacy

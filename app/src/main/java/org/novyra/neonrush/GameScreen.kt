@@ -2,6 +2,7 @@ package org.novyra.neonrush
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
@@ -204,7 +205,7 @@ private class BackgroundCache {
 }
 
 @Composable
-fun GameScreen(store: ScoreStore) {
+fun GameScreen(store: ScoreStore, sound: SoundPlayer) {
     var viewSize by remember { mutableStateOf(IntSize.Zero) }
     // Changes every frame; only the canvas draw reads it, so it never recomposes the screen.
     var tick by remember { mutableLongStateOf(0L) }
@@ -214,6 +215,7 @@ fun GameScreen(store: ScoreStore) {
     var newlyUnlocked by remember { mutableStateOf<List<Achievement>>(emptyList()) }
     var hudUi by remember { mutableStateOf(HudState()) }
     var lastRun by remember { mutableStateOf(RunStats()) }
+    var showSettings by remember { mutableStateOf(false) }
 
     val engine: GameEngine? = remember(viewSize) {
         if (viewSize.width > 0 && viewSize.height > 0) {
@@ -242,9 +244,13 @@ fun GameScreen(store: ScoreStore) {
                         if (Quality.frameMs > Quality.LOW_QUALITY_MS) Quality.low = true
                     }
                     g.update((now - last) / 1_000_000_000f)
+                    for (sfx in g.sounds) sound.play(sfx)
+                    g.sounds.clear()
                     if (before == Phase.PLAYING && g.phase == Phase.OVER) {
                         store.submit(g.score)
                         newlyUnlocked = store.finishRun(g.stats)
+                        sound.stopMusic()
+                        if (newlyUnlocked.isNotEmpty()) sound.play(Sfx.ACHIEVEMENT)
                         lastRun = g.stats
                         best = store.best()
                     }
@@ -275,9 +281,12 @@ fun GameScreen(store: ScoreStore) {
                     if (e == null) return@pointerInput
                     awaitEachGesture {
                         val down = awaitFirstDown()
+                        // While settings are open, the game behind must not start or move.
+                        if (showSettings) return@awaitEachGesture
                         if (e.phase != Phase.PLAYING) {
                             newlyUnlocked = emptyList()
                             e.start()
+                            sound.playMusic()
                         }
                         e.movePlayer(down.position.x / size.width * e.width)
                         do {
@@ -319,7 +328,20 @@ fun GameScreen(store: ScoreStore) {
         }
 
         if (e != null && phaseUi != Phase.PLAYING) {
-            Overlay(e, best, phaseUi, newlyUnlocked, lastRun, store)
+            Overlay(
+                e, best, phaseUi, newlyUnlocked, lastRun, store,
+                onOpenSettings = { showSettings = true },
+                reloadKey = showSettings
+            )
+        }
+
+        if (showSettings) {
+            SettingsScreen(
+                store = store,
+                sound = sound,
+                onClose = { showSettings = false },
+                onReset = { best = store.best() }
+            )
         }
     }
 }
@@ -679,7 +701,9 @@ private fun Overlay(
     phase: Phase,
     newly: List<Achievement>,
     lastRun: RunStats,
-    store: ScoreStore
+    store: ScoreStore,
+    onOpenSettings: () -> Unit,
+    @Suppress("UNUSED_PARAMETER") reloadKey: Boolean
 ) {
     val unlocked = store.unlockedIds()
     val next = Achievement.values().firstOrNull { it.id !in unlocked }
@@ -733,5 +757,14 @@ private fun Overlay(
         Text("Violet slows time", color = Violet.copy(alpha = 0.8f), fontSize = 14.sp, textAlign = TextAlign.Center)
         Text("Pink magnet pulls gold", color = Pink.copy(alpha = 0.8f), fontSize = 14.sp, textAlign = TextAlign.Center)
         Text("Yellow doubles points", color = Yellow.copy(alpha = 0.8f), fontSize = 14.sp, textAlign = TextAlign.Center)
+        Spacer(Modifier.height(16.dp))
+        Text(
+            "Settings",
+            color = Color.White,
+            fontSize = 16.sp,
+            modifier = Modifier
+                .clickable { onOpenSettings() }
+                .padding(12.dp)
+        )
     }
 }

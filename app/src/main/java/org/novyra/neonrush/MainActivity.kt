@@ -11,6 +11,8 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 
 class MainActivity : ComponentActivity() {
+    private lateinit var sound: SoundPlayer
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -20,10 +22,28 @@ class MainActivity : ComponentActivity() {
             c.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
         }
         val store = ScoreStore(applicationContext)
+        sound = SoundPlayer(applicationContext)
+        sound.setMusicEnabled(store.musicOn())
+        sound.setEffectsEnabled(store.effectsOn())
         setContent {
             MaterialTheme(colorScheme = darkColorScheme()) {
-                GameScreen(store)
+                GameScreen(store, sound)
             }
         }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        sound.onBackground()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        sound.onForeground()
+    }
+
+    override fun onDestroy() {
+        sound.release()
+        super.onDestroy()
     }
 }

@@ -11,6 +11,9 @@ enum class Phase { READY, PLAYING, OVER }
 
 enum class FxKind { GOLD, RED, GREEN, VIOLET, ORANGE, PINK, YELLOW }
 
+/** Sound effects the engine asks for. The screen plays them; the engine stays free of Android code. */
+enum class Sfx { COIN, HIT, SHIELD, SLOW, MAGNET, DOUBLE, EXPLODE, ABSORB, GAMEOVER, ACHIEVEMENT }
+
 class Item(var x: Float, var y: Float, val r: Float, val kind: Kind, val speedFactor: Float) {
     /** Where the item started sideways; zigzag rocks sway around this point. */
     val baseX = x
@@ -80,6 +83,8 @@ class GameEngine(
     var trailCount = 0
         private set
     val stats = RunStats()
+    /** Sounds requested since the screen last played them. */
+    val sounds = ArrayList<Sfx>()
     val buddy = Companion(width / 2f, height - 30f)
 
     /** Shards produced during this frame. Added after the item loop, so the list is not changed while iterating. */
@@ -101,6 +106,7 @@ class GameEngine(
     fun start() {
         items.clear()
         pendingShards.clear()
+        sounds.clear()
         particles.clear()
         trailCount = 0
         stats.reset()
@@ -229,6 +235,7 @@ class GameEngine(
         score += 10 * min(combo, 5) * multiplier
         stats.score = score
         burst(item.x, item.y, FxKind.GOLD, 12)
+        sounds.add(Sfx.COIN)
     }
 
     private fun isDiving(item: Item): Boolean {
@@ -250,6 +257,7 @@ class GameEngine(
     private fun explode(item: Item) {
         stats.explosions += 1
         burst(item.x, item.y, FxKind.ORANGE, 18)
+        sounds.add(Sfx.EXPLODE)
         for (i in 0 until SHARDS) {
             val deg = -60f + 40f * i
             val shard = Item(item.x, item.y, 2.2f, Kind.ROCK, 1.2f)
@@ -326,20 +334,24 @@ class GameEngine(
                     Kind.SHIELD -> {
                         shieldLeft = SHIELD_SECONDS
                         burst(item.x, item.y, FxKind.GREEN, 16)
+        sounds.add(Sfx.SHIELD)
                     }
                     Kind.SLOW -> {
                         slowLeft = SLOW_SECONDS
                         stats.slowUses += 1
                         burst(item.x, item.y, FxKind.VIOLET, 16)
+        sounds.add(Sfx.SLOW)
                     }
                     Kind.MAGNET -> {
                         magnetLeft = MAGNET_SECONDS
                         stats.magnetUses += 1
                         burst(item.x, item.y, FxKind.PINK, 16)
+        sounds.add(Sfx.MAGNET)
                     }
                     Kind.DOUBLE -> {
                         doubleLeft = DOUBLE_SECONDS
                         burst(item.x, item.y, FxKind.YELLOW, 16)
+        sounds.add(Sfx.DOUBLE)
                     }
                     Kind.ROCK, Kind.ZIGZAG, Kind.CHASER, Kind.EXPLODER, Kind.BOUNCER, Kind.DIVER -> {
                         if (shieldLeft > 0f) {
@@ -347,17 +359,21 @@ class GameEngine(
                             shieldLeft = 0f
                             stats.shieldBlocks += 1
                             burst(item.x, item.y, FxKind.GREEN, 20)
+        sounds.add(Sfx.ABSORB)
                         } else if (buddy.ready) {
                             buddy.ready = false
                             buddy.rechargeLeft = COMPANION_RECHARGE
                             burst(item.x, item.y, FxKind.VIOLET, 14)
+        sounds.add(Sfx.ABSORB)
                         } else {
                             lives -= 1
                             combo = 0
                             hitFlash = 0.4f
                             shake = 1f
                             burst(item.x, item.y, FxKind.RED, 22)
+        sounds.add(Sfx.HIT)
                             if (lives <= 0) {
+                                sounds.add(Sfx.GAMEOVER)
                                 phase = Phase.OVER
                                 return
                             }
