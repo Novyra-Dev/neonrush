@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- All on-screen text is English. The Arabic hint lines on the start screen were removed.
+- Build: Gradle runs without a background daemon and with a smaller heap, so it starts reliably on the CI runner.
+- Fix: the spark expiry unit test no longer depends on random obstacles spawning during the test.
+
 ## 0.2.0
 
 ### Gameplay
@@ -16,6 +22,7 @@
 - Glowing halos, spinning coins and power-up rings, a scrolling neon grid, a twinkling star field, a motion trail, spark bursts, screen shake and a red flash on hits.
 - Village stage: houses and trees, and villagers who sometimes say a short English line.
 - Glowing title, and a short hint line for each power-up on the start screen.
+- All on-screen text is English.
 
 ### Performance
 - The screen no longer rebuilds every frame. The HUD updates only when its values change.

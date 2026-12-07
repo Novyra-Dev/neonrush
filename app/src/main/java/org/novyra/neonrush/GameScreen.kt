@@ -724,14 +724,14 @@ private fun Overlay(
             color = Color.White.copy(alpha = 0.5f), fontSize = 13.sp
         )
         Spacer(Modifier.height(24.dp))
-        Text("Tap to play  •  المس للبدء", color = Cyan, fontSize = 18.sp, textAlign = TextAlign.Center)
+        Text("Tap to play", color = Cyan, fontSize = 18.sp, textAlign = TextAlign.Center)
         Spacer(Modifier.height(8.dp))
-        Text("Drag to move  •  اسحب للتحريك", color = Color.White.copy(alpha = 0.6f), fontSize = 14.sp, textAlign = TextAlign.Center)
-        Text("Collect gold, dodge red  •  اجمع الذهبي وتفادى الأحمر", color = Color.White.copy(alpha = 0.6f), fontSize = 14.sp, textAlign = TextAlign.Center)
+        Text("Drag to move", color = Color.White.copy(alpha = 0.6f), fontSize = 14.sp, textAlign = TextAlign.Center)
+        Text("Collect gold, dodge red", color = Color.White.copy(alpha = 0.6f), fontSize = 14.sp, textAlign = TextAlign.Center)
         Spacer(Modifier.height(8.dp))
-        Text("Green shield blocks one hit  •  الدرع الأخضر يصد ضربة", color = Green.copy(alpha = 0.8f), fontSize = 14.sp, textAlign = TextAlign.Center)
-        Text("Violet slows time  •  البنفسجي يبطّئ الوقت", color = Violet.copy(alpha = 0.8f), fontSize = 14.sp, textAlign = TextAlign.Center)
-        Text("Pink magnet pulls gold  •  المغناطيس الوردي يجذب الذهب", color = Pink.copy(alpha = 0.8f), fontSize = 14.sp, textAlign = TextAlign.Center)
-        Text("Yellow doubles points  •  الأصفر يضاعف النقاط", color = Yellow.copy(alpha = 0.8f), fontSize = 14.sp, textAlign = TextAlign.Center)
+        Text("Green shield blocks one hit", color = Green.copy(alpha = 0.8f), fontSize = 14.sp, textAlign = TextAlign.Center)
+        Text("Violet slows time", color = Violet.copy(alpha = 0.8f), fontSize = 14.sp, textAlign = TextAlign.Center)
+        Text("Pink magnet pulls gold", color = Pink.copy(alpha = 0.8f), fontSize = 14.sp, textAlign = TextAlign.Center)
+        Text("Yellow doubles points", color = Yellow.copy(alpha = 0.8f), fontSize = 14.sp, textAlign = TextAlign.Center)
     }
 }

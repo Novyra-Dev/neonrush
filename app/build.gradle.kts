@@ -10,8 +10,8 @@ android {
         applicationId = "org.novyra.neonrush"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
     }
     // Signing: the private key is NEVER in the repository. CI passes it through the secrets
     // KEYSTORE_B64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD. With the same key on every
